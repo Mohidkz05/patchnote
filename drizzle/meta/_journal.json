@@ -8,6 +8,13 @@
       "when": 1794211111788,
       "tag": "0000_perfect_sue_storm",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797448734325,
+      "tag": "0001_workspaces",
+      "breakpoints": true
     }
   ]
 }

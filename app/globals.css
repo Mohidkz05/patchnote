@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   PATCHNOTE TOKENS — shipping label & manifest world.
+   Kraft board is the ground; labels are thermal-printed stock. No midtones,
+   no shadows: states resolve hard (a stamp, a rule, an inversion).
+
+   Contrast (measured):
+     • on kraft: thermal 8.2:1, kraft-ink 5.8:1. Nothing else.
+     • on stock: thermal 16:1, muted 8.2:1, signal 4.8:1.
+     • on thermal: stock 16:1.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-kraft: #c9a77c;
+  --color-kraft-ink: #3b2f1f;
+  --color-stock: #f4efe4;
+  --color-stock-dim: #e9e1d0;
+  --color-thermal: #141414;
+  --color-muted: #4a463f;
+  --color-signal: #c2361a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-kraft: var(--color-kraft);
+  --color-kraft-ink: var(--color-kraft-ink);
+  --color-stock: var(--color-stock);
+  --color-stock-dim: var(--color-stock-dim);
+  --color-thermal: var(--color-thermal);
+  --color-muted: var(--color-muted);
+  --color-signal: var(--color-signal);
+
+  --font-sans: var(--nf-hanken), system-ui, sans-serif;
+  --font-mono: var(--nf-martian), ui-monospace, monospace;
+  --font-stencil: var(--nf-stencil), var(--nf-hanken), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-kraft);
+  color: var(--color-thermal);
+  caret-color: var(--color-signal);
+  scrollbar-color: var(--color-thermal) var(--color-kraft);
+  accent-color: var(--color-thermal);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--nf-hanken), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-thermal);
+  color: var(--color-stock);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-thermal);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
+}
+
+/* ==========================================================================
+   THE STAMP — the world's one authored motion. When a release ships, its
+   SHIPPED stamp lands: a hard press from slightly above, no bounce (a rubber
+   stamp doesn't spring). Final state is the default; reduced motion skips it.
+   ========================================================================== */
+@keyframes stamp-press {
+  from {
+    transform: rotate(-8deg) scale(1.35);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(-8deg) scale(1);
+    opacity: 1;
+  }
+}
+.stamp-press {
+  animation: stamp-press 220ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
