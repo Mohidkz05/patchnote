@@ -79,7 +79,7 @@ working surface. Thermal black does all the drawing.
 
 ## Layout
 
-Max width 72rem (`max-w-6xl`), gutters 20px on phones and 32px from `sm`. Public
+Pages fill the viewport: the `frame` utility (globals.css) sets gutters of `clamp(1.25rem, 4.5vw, 7rem)` and caps content only at 160rem. From `xl`, the changelog sets each label beside its notes. Public
 pages alternate kraft → stock band → kraft → thermal close. The workspace
 uses two columns from `lg` (composer beside manifest) and stacks on phones.
 

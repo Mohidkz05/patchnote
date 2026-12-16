@@ -31,13 +31,13 @@ export async function generateMetadata({
 export default function ChangelogPage({ params }: PageProps<"/c/[slug]">) {
   return (
     <main className="flex flex-1 flex-col">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 pt-4 sm:px-8">
+      <header className="frame flex items-center justify-between pt-4">
         <Wordmark />
         <span className="text-kraft-ink font-mono text-xs tracking-[0.12em]">
           PUBLIC MANIFEST
         </span>
       </header>
-      <Suspense fallback={<p className="text-kraft-ink mx-auto w-full max-w-5xl px-5 py-16 sm:px-8">Loading the manifest…</p>}>
+      <Suspense fallback={<p className="frame text-kraft-ink py-16">Loading the manifest…</p>}>
         {params.then(({ slug }) => (
           <Manifest slug={slug} />
         ))}
@@ -53,7 +53,7 @@ async function Manifest({ slug }: { slug: string }) {
   const { project, notes } = data;
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-5 pt-10 pb-20 sm:px-8">
+    <div className="frame pt-10 pb-20">
       <h1 className="font-stencil text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.9] font-extrabold tracking-[0.02em] uppercase">
         {project.name}
       </h1>
@@ -69,9 +69,13 @@ async function Manifest({ slug }: { slug: string }) {
       ) : (
         <ol className="mt-12 flex flex-col gap-16">
           {notes.map((note) => (
-            <li key={note.id} id={versionAnchor(note.version)} className="scroll-mt-6">
+            <li
+              key={note.id}
+              id={versionAnchor(note.version)}
+              className="grid scroll-mt-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+            >
               <ShippingLabel note={note} projectName={project.name} slug={project.slug} />
-              <div className="bg-stock border-thermal border-x-4 border-b-4 px-5 py-6 sm:px-8">
+              <div className="bg-stock border-thermal border-x-4 border-b-4 px-5 py-6 sm:px-8 xl:border-t-4 xl:border-l-0 xl:py-8">
                 <Description text={note.description} />
               </div>
             </li>

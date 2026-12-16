@@ -49,7 +49,7 @@ export default async function Home() {
 
   return (
     <main className="flex flex-1 flex-col">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-3 sm:px-8">
+      <header className="frame flex items-center justify-between pt-3">
         <Wordmark />
         <nav aria-label="Main" className="flex items-center gap-5">
           {data && (
@@ -64,7 +64,7 @@ export default async function Home() {
       </header>
 
       {/* Hero: the label is the argument */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-10 pb-16 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 lg:pt-16 lg:pb-24">
+      <section className="frame grid items-center gap-10 pt-10 pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14 2xl:gap-24 lg:pt-16 lg:pb-24">
         <div className="flex flex-col gap-6">
           <h1 className="font-stencil text-[clamp(3.25rem,8vw,6rem)] leading-[0.86] font-extrabold tracking-[0.01em]">
             SHIP THE NEWS, NOT JUST THE CODE.
@@ -98,8 +98,8 @@ export default async function Home() {
 
       {/* How it ships: the manifest */}
       <section aria-labelledby="how-heading" className="bg-stock border-thermal border-y-4">
-        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-          <h2 id="how-heading" className="font-stencil text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.9] font-extrabold">
+        <div className="frame py-16 lg:py-20">
+          <h2 id="how-heading" className="font-stencil text-[clamp(2.25rem,4.2vw,5rem)] leading-[0.9] font-extrabold">
             HOW A RELEASE SHIPS
           </h2>
           <ol className="border-thermal mt-10 grid border-t-4 md:grid-cols-3">
@@ -121,10 +121,10 @@ export default async function Home() {
 
       {/* The image, at its real size and ratio */}
       {latest && (
-        <section aria-labelledby="image-heading" className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <section aria-labelledby="image-heading" className="frame py-16 lg:py-24">
           <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <div className="flex flex-col gap-4">
-              <h2 id="image-heading" className="font-stencil text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.9] font-extrabold">
+              <h2 id="image-heading" className="font-stencil text-[clamp(2.25rem,4.2vw,5rem)] leading-[0.9] font-extrabold">
                 THE IMAGE MAKES ITSELF.
               </h2>
               <p className="text-kraft-ink max-w-[36ch] text-lg leading-relaxed font-medium">
@@ -147,8 +147,8 @@ export default async function Home() {
 
       {/* Close */}
       <section className="bg-thermal text-stock">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-16 sm:px-8 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-stencil text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.9] font-extrabold">
+        <div className="frame flex flex-col gap-6 py-16 md:flex-row md:items-end md:justify-between">
+          <h2 className="font-stencil text-[clamp(2.25rem,4.2vw,5rem)] leading-[0.9] font-extrabold">
             SHIPPED SOMETHING? SAY SO.
           </h2>
           <Link href="/app" className="bg-stock text-thermal hover:bg-kraft border-stock inline-flex min-h-14 shrink-0 items-center gap-2 border-[3px] px-7 text-lg font-semibold transition-colors duration-100">
@@ -157,7 +157,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm sm:px-8">
+      <footer className="frame flex flex-wrap items-center justify-between gap-3 py-6 text-sm">
         <span className="text-kraft-ink">
           Built with Next.js, Postgres (Neon) and Drizzle.
         </span>

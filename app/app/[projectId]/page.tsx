@@ -23,7 +23,7 @@ export const metadata: Metadata = { title: "Project", robots: { index: false } }
 
 export default function ProjectPage({ params }: PageProps<"/app/[projectId]">) {
   return (
-    <Suspense fallback={<p className="text-muted mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">Loading project…</p>}>
+    <Suspense fallback={<p className="frame text-muted py-10">Loading project…</p>}>
       {params.then(({ projectId }) => (
         <Editor rawId={projectId} />
       ))}
@@ -41,7 +41,7 @@ async function Editor({ rawId }: { rawId: string }) {
   const notes = await projectNotes(project.id);
 
   return (
-    <main className="mx-auto grid w-full max-w-6xl flex-1 gap-12 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:py-14">
+    <main className="frame grid flex-1 gap-12 py-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] 2xl:gap-20 lg:py-14">
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-3">
           <h1 className="font-stencil text-[clamp(2.25rem,5vw,3.5rem)] leading-[0.92] font-extrabold uppercase">

@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Page frame: fills the viewport at every width. Gutters grow with the
+   screen; the cap only stops absurd line lengths on ultrawide displays.
+   Prose keeps its own ch-based measure inside. */
+@utility frame {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 160rem;
+  padding-inline: clamp(1.25rem, 4.5vw, 7rem);
+}
+
+
 /* ==========================================================================
    PATCHNOTE TOKENS — shipping label & manifest world.
    Kraft board is the ground; labels are thermal-printed stock. No midtones,

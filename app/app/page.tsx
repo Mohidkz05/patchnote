@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Your workspace", robots: { index: fa
 
 export default function WorkspacePage() {
   return (
-    <main className="mx-auto grid w-full max-w-6xl flex-1 gap-12 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_22rem] lg:py-14">
+    <main className="frame grid flex-1 gap-12 py-10 lg:grid-cols-[1fr_22rem] lg:py-14">
       <section aria-labelledby="projects-heading" className="flex flex-col gap-6">
         <h1 id="projects-heading" className="font-stencil text-[clamp(2.5rem,6vw,4rem)] leading-[0.9] font-extrabold">
           YOUR PROJECTS
